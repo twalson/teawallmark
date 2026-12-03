@@ -522,3 +522,35 @@ h3.entry-title {
 .footer-links a { border-bottom: 1px solid var(--rule); padding: 6px 0 2px; }
 .footer-links a:hover { border-color: var(--ink); }
 .footer-links span { color: #b5b5b5; padding-top: 6px; }
+
+/* ---------- 9. Photo strips (Photography page) ----------
+   Each strip is one row of photos at the same height; swipe or
+   scroll sideways to see the rest. */
+.strip-section { margin-top: clamp(24px, 4vw, 48px); }
+.strip-section + .strip-section { margin-top: 16px; }
+.gallery.strip {
+  columns: auto;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  padding-bottom: 10px;
+  scrollbar-width: thin;
+  scrollbar-color: #c8c8c8 transparent;
+}
+.gallery.strip a {
+  flex: none;
+  margin: 0;
+  scroll-snap-align: start;
+}
+.gallery.strip img {
+  height: 400px;
+  width: auto;
+}
+@media (max-width: 900px) { .gallery.strip img { height: 300px; } }
+@media (max-width: 560px) {
+  .strip-section + .strip-section { margin-top: 10px; }
+  .gallery.strip { gap: 10px; }
+  .gallery.strip img { height: 240px; }
+}

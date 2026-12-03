@@ -1,0 +1,524 @@
+/* =========================================================
+   Tea Wallmark — site stylesheet
+   Direction A: "Gallery". White walls, gray bands, black ink.
+   Every page links this one file.
+   ========================================================= */
+
+/* ---------- 1. Tokens ---------- */
+:root {
+  /* color */
+  --wall: #ffffff;      /* page background */
+  --band: #f2f2f2;      /* gray text bands */
+  --rule: #e4e4e4;      /* hairlines, borders */
+  --text: #6a6a6a;      /* body text */
+  --ink:  #161616;      /* headings, nav, buttons */
+
+  /* type */
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Gentium Book Plus", Georgia, "Times New Roman", serif;
+
+  --size-body: 1.0625rem;                         /* 17px */
+  --size-h1: clamp(2.25rem, 1.6rem + 2.6vw, 3.5rem);
+  --size-h2: clamp(1.75rem, 1.4rem + 1.4vw, 2.5rem);
+  --size-h3: 0.95rem;                             /* spaced uppercase label */
+  --size-small: 0.7rem;                           /* nav, buttons */
+
+  --track-wide: 0.24em;
+  --track-label: 0.14em;
+
+  /* space */
+  --gutter: 24px;
+  --max: 1200px;
+  --section: clamp(56px, 8vw, 112px);
+}
+
+@media (max-width: 560px) {
+  :root { --gutter: 16px; }
+}
+
+/* ---------- 2. Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--wall);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--size-body);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+p { margin: 0 0 1.2em; }
+p:last-child { margin-bottom: 0; }
+
+h1, h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+  margin: 0 0 0.6em;
+}
+h1 { font-size: var(--size-h1); }
+h2, .as-h2 { font-size: var(--size-h2); }
+h3, .as-h3 {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--size-h3);
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: var(--track-label);
+  line-height: 1.4;
+  margin: 0 0 0.9em;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.section { padding-top: var(--section); padding-bottom: var(--section); }
+
+:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+
+/* ---------- 3. Header + navigation ---------- */
+.site-header {
+  text-align: center;
+  padding: 44px var(--gutter) 28px;
+  position: relative;
+  z-index: 10;
+  background: var(--wall);
+}
+.site-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 1rem + 2vw, 2.6rem);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.menu-toggle { display: none; }
+
+.site-nav ul { list-style: none; margin: 0; padding: 0; }
+.site-nav > ul {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 26px;
+}
+.site-nav > ul > li { position: relative; }
+
+.nav-link {
+  display: inline-block;
+  font: inherit;
+  font-size: var(--size-small);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 4px 0 5px;
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+}
+.nav-link[aria-current="page"],
+.has-sub.current > .nav-link { border-bottom-color: var(--ink); }
+.submenu a[aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
+.nav-link .caret {
+  display: inline-block;
+  margin-left: 6px;
+  border: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  border-bottom: 0;
+  vertical-align: 2px;
+  transition: transform .2s;
+}
+
+/* desktop dropdowns */
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 210px;
+  background: var(--wall);
+  border: 1px solid var(--rule);
+  padding: 10px 0;
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .15s, visibility .15s;
+}
+.submenu a {
+  display: block;
+  padding: 8px 22px;
+  font-size: var(--size-small);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+.submenu a:hover { background: var(--band); }
+.has-sub.open .submenu { opacity: 1; visibility: visible; }
+.has-sub.open .caret { transform: rotate(180deg); }
+@media (hover: hover) and (min-width: 761px) {
+  .has-sub:hover .submenu { opacity: 1; visibility: visible; }
+}
+
+/* iPhone + small screens: name left, "Menu" right, full list */
+@media (max-width: 760px) {
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: left;
+    padding: 20px var(--gutter);
+    position: sticky;
+    top: 0;
+    border-bottom: 1px solid transparent;
+  }
+  .site-name { font-size: 1.3rem; }
+  .menu-toggle {
+    display: block;
+    font: inherit;
+    font-size: var(--size-small);
+    letter-spacing: var(--track-wide);
+    text-transform: uppercase;
+    color: var(--ink);
+    background: none;
+    border: 0;
+    padding: 12px 0 12px 12px;   /* big tap target */
+    cursor: pointer;
+  }
+  .site-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    height: calc(100vh - 100%);
+    height: calc(100dvh - 100%);
+    overflow-y: auto;
+    background: var(--wall);
+    border-top: 1px solid var(--rule);
+    padding: 12px var(--gutter) 40px;
+  }
+  .menu-open .site-nav { display: block; }
+  .menu-open { overflow: hidden; }
+
+  .site-nav > ul { display: block; margin: 0; }
+  .site-nav > ul > li { border-bottom: 1px solid var(--rule); }
+  .nav-link {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 18px 0;
+    font-size: 0.8rem;
+    border-bottom: 0;
+  }
+  .nav-link[aria-current="page"] { border-bottom: 0; }
+  .nav-link .caret { display: none; }
+  /* submenus always visible on phones: one tap to any page */
+  .submenu {
+    position: static;
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+    border: 0;
+    padding: 0 0 14px;
+    min-width: 0;
+  }
+  .submenu a { padding: 9px 0 9px 16px; font-size: 0.75rem; }
+}
+
+/* ---------- 4. Building blocks ---------- */
+
+/* wide photograph under the header */
+.hero img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+@media (max-width: 560px) { .hero img { aspect-ratio: 4 / 3; } }
+
+/* gray text band (artist statement, intros). Put right after .hero to join them. */
+.band {
+  background: var(--band);
+  padding: clamp(28px, 4vw, 48px) clamp(20px, 4vw, 48px);
+}
+
+/* photo beside text (About Me) */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+.split img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+@media (max-width: 760px) {
+  .split { grid-template-columns: 1fr; }
+  .split img { max-width: 420px; }
+}
+
+/* buttons */
+.btn {
+  display: inline-block;
+  border: 1px solid var(--ink);
+  padding: 14px 28px;
+  font-size: var(--size-small);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  background: transparent;
+  transition: background .2s, color .2s;
+}
+.btn:hover { background: var(--ink); color: var(--wall); }
+.text-link {
+  font-size: var(--size-small);
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 3px;
+}
+.text-link:hover { border-color: var(--ink); }
+
+/* image tiles with title (Coursework / Ceramics / ...) */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 40px);
+}
+@media (max-width: 900px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .tiles { grid-template-columns: 1fr; } }
+
+.tile {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  text-decoration: none;
+  background: var(--rule);
+}
+.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+.tile::after {                      /* soft shade so the title stays legible */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.35), rgba(0,0,0,0) 55%);
+}
+.tile-title {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12%;
+  z-index: 1;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.4rem, 1rem + 1.6vw, 2.4rem);
+  line-height: 1.05;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.tile:hover img { transform: scale(1.03); }
+@media (max-width: 560px) { .tile { aspect-ratio: 4 / 3; } }
+
+/* ---------- 5. Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--rule);
+  margin-top: var(--section);
+  padding: 32px var(--gutter) 48px;
+  text-align: center;
+  font-size: var(--size-small);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--text);
+}
+.site-footer a { text-decoration: none; color: var(--ink); }
+
+/* ---------- 6. Work pages (Ceramics, Painting, ...) ---------- */
+.page-intro {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.page-intro h1 { text-align: center; margin-bottom: 0.8em; }
+
+.gallery-section { margin-top: var(--section); }
+.gallery-section > h2 {
+  border-top: 1px solid var(--rule);
+  padding-top: 22px;
+  margin-bottom: 24px;
+}
+
+/* masonry columns: keeps each piece's own proportions */
+.gallery {
+  columns: 3;
+  column-gap: 16px;
+}
+@media (max-width: 900px) { .gallery { columns: 2; } }
+@media (max-width: 560px) { .gallery { column-gap: 10px; } }
+.gallery a {
+  display: block;
+  break-inside: avoid;
+  margin-bottom: 16px;
+  cursor: zoom-in;
+}
+@media (max-width: 560px) { .gallery a { margin-bottom: 10px; } }
+.gallery img { width: 100%; background: var(--band); transition: opacity .2s; }
+.gallery a:hover img { opacity: .88; }
+
+/* full-screen viewer (js/lightbox.js) */
+.lb-open { overflow: hidden; }
+.lightbox {
+  width: 100%; height: 100%;
+  max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: rgba(255, 255, 255, .98);
+  color: var(--ink);
+}
+.lightbox::backdrop { background: rgba(255, 255, 255, .98); }
+.lightbox figure {
+  margin: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 64px 72px 72px;
+}
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.lightbox figcaption { margin-top: 14px; font-style: italic; color: var(--text); }
+.lightbox figcaption:empty { display: none; }
+.lightbox button {
+  position: absolute;
+  background: none; border: 0; cursor: pointer;
+  font: inherit; color: var(--ink);
+  font-size: var(--size-small);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  padding: 16px;
+}
+.lb-close { top: 8px; right: 8px; }
+.lb-prev, .lb-next { top: 50%; transform: translateY(-50%); font-size: 1.4rem !important; letter-spacing: 0 !important; }
+.lb-prev { left: 4px; }
+.lb-next { right: 4px; }
+.lb-count {
+  position: absolute; left: 0; right: 0; bottom: 18px; margin: 0;
+  text-align: center;
+  font-size: var(--size-small);
+  letter-spacing: var(--track-wide);
+}
+@media (max-width: 560px) {
+  .lightbox figure { padding: 56px 12px 64px; }
+  .lb-prev, .lb-next { top: auto; bottom: 4px; transform: none; }  /* thumbs reach the bottom; swipe also works */
+}
+.lightbox figure:focus { outline: none; }
+
+/* project cards (Sculpture): image + title, fixed grid */
+.gallery.projects {
+  columns: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 32px 16px;
+}
+@media (max-width: 900px) { .gallery.projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .gallery.projects { gap: 24px 10px; } }
+.project { margin: 0; }
+.gallery.projects a { margin: 0; }
+.projects img { aspect-ratio: 11 / 7; object-fit: cover; }
+.project h2 { margin: 12px 0 0; font-size: 0.8rem; }
+
+/* ---------- 7. Text pages (Academics) ---------- */
+.text-section { margin-top: var(--section); }
+.text-section > h2 { margin-bottom: 0.4em; }
+
+/* entries: a course, an award */
+.entries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 56px;
+}
+@media (max-width: 900px) { .entries { grid-template-columns: 1fr; } }
+.entry {
+  border-top: 1px solid var(--rule);
+  padding: 24px 0 36px;
+}
+h3.entry-title {
+  font-family: var(--font-body);
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+  margin: 0 0 0.5em;
+}
+.entry-meta {
+  font-size: var(--size-small);
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-bottom: 0.9em;
+}
+.entry p { margin-bottom: 0.8em; }
+
+/* link to a paper or PDF */
+.paper {
+  display: block;
+  margin-top: 1em;
+  text-decoration: none;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.paper span {
+  display: block;
+  font-size: var(--size-small);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+.paper em { border-bottom: 1px solid var(--rule); transition: border-color .2s; }
+.paper:hover em { border-color: var(--ink); }
+
+.plain-list { list-style: none; margin: 0 0 0.8em; padding: 0; }
+.plain-list li { padding: 2px 0; }
+
+/* long titles (thesis) keep their own capitalisation */
+.title-plain {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: var(--size-h2);
+  line-height: 1.2;
+}
+.kicker {
+  display: block;
+  text-align: center;
+  font-size: var(--size-small);
+  letter-spacing: var(--track-wide);
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 18px;
+}
+
+/* footer contact line */
+.site-footer p { margin: 0; }
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  margin-bottom: 14px !important;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+.footer-links a { border-bottom: 1px solid var(--rule); padding: 6px 0 2px; }
+.footer-links a:hover { border-color: var(--ink); }
+.footer-links span { color: #b5b5b5; padding-top: 6px; }

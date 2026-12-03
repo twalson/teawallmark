@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style Guide — Tea Wallmark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  /* Guide-only helpers. These are NOT part of the site; pages never use them. */
+  .g-label {
+    font: 600 11px/1.3 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    letter-spacing: .14em; text-transform: uppercase; color: #a0a0a0;
+    margin: 0 0 18px; padding-top: 18px; border-top: 1px solid var(--rule);
+  }
+  .g-note { font: 13px/1.5 -apple-system, BlinkMacSystemFont, sans-serif; color: #999; margin-top: 10px; }
+  .g-mono { font: 12px/1.4 ui-monospace, Menlo, monospace; color: #999; }
+  .g-row { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+  .g-block + .g-block { margin-top: var(--section); }
+
+  .ph { background: #cfcfcf; width: 100%; }
+  .ph.dark { background: #b5b5b5; }
+  .hero .ph { aspect-ratio: 2 / 1; }
+  .split .ph { aspect-ratio: 4 / 5; }
+  .tile .ph { height: 100%; }
+  @media (max-width: 560px) { .hero .ph { aspect-ratio: 4 / 3; } }
+
+  .swatches { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+  .swatch i { display: block; aspect-ratio: 3 / 2; border: 1px solid var(--rule); margin-bottom: 8px; }
+  .swatch b { display: block; color: var(--ink); font-weight: 400; }
+  @media (max-width: 560px) { .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  .type-row { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 16px 32px; align-items: baseline; }
+  .type-row + .type-row { margin-top: 28px; }
+  .type-row > :last-child { margin: 0; }
+  @media (max-width: 560px) { .type-row { grid-template-columns: 1fr; gap: 6px; } }
+</style>
+</head>
+<body>
+
+<!-- ============ Header (copy this into every page) ============ -->
+<header class="site-header">
+  <a class="site-name" href="index.html">Tea Wallmark</a>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+  <nav class="site-nav" id="site-nav" aria-label="Main">
+    <ul>
+      <li><a class="nav-link" href="index.html">Home</a></li>
+      <li class="has-sub">
+        <button class="nav-link" aria-expanded="false">Academics<span class="caret"></span></button>
+        <ul class="submenu">
+          <li><a href="college-coursework.html">College Coursework</a></li>
+          <li><a href="honors-and-awards.html">Honors &amp; Awards</a></li>
+          <li><a href="senior-honors-thesis.html">Senior Honors Thesis</a></li>
+        </ul>
+      </li>
+      <li class="has-sub">
+        <button class="nav-link" aria-expanded="false">Art<span class="caret"></span></button>
+        <ul class="submenu">
+          <li><a href="artist-statement.html">Artist Statement</a></li>
+          <li><a href="ceramics.html">Ceramics</a></li>
+          <li><a href="printmaking.html">Printmaking</a></li>
+          <li><a href="painting.html">Painting</a></li>
+          <li><a href="sculpture.html">Sculpture</a></li>
+          <li><a href="drawing.html">Drawing</a></li>
+          <li><a href="photography.html">Photography</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main class="container">
+
+  <section class="section g-block" style="padding-top: 24px;">
+    <p class="g-label">Style guide · Direction A, “Gallery”</p>
+    <p style="max-width: 60ch;">This page is the reference for the whole site. Everything here is drawn from <span class="g-mono">css/style.css</span>, so what you see is exactly what pages will look like. The header above is the real one: try the dropdowns, and on a phone, the Menu button.</p>
+  </section>
+
+  <!-- Palette -->
+  <section class="g-block">
+    <p class="g-label">Palette</p>
+    <div class="swatches">
+      <div class="swatch"><i style="background:var(--wall)"></i><b>Wall</b><span class="g-mono">#FFFFFF · page</span></div>
+      <div class="swatch"><i style="background:var(--band)"></i><b>Band</b><span class="g-mono">#F2F2F2 · text bands</span></div>
+      <div class="swatch"><i style="background:var(--rule)"></i><b>Rule</b><span class="g-mono">#E4E4E4 · lines</span></div>
+      <div class="swatch"><i style="background:var(--text)"></i><b>Text</b><span class="g-mono">#6A6A6A · body</span></div>
+      <div class="swatch"><i style="background:var(--ink)"></i><b>Ink</b><span class="g-mono">#161616 · headings, nav</span></div>
+    </div>
+    <p class="g-note">No accent color. The artwork is the color.</p>
+  </section>
+
+  <!-- Type -->
+  <section class="g-block">
+    <p class="g-label">Type</p>
+    <div class="type-row"><span class="g-mono">H1 · Playfair 700</span><h1>About Me</h1></div>
+    <div class="type-row"><span class="g-mono">H2 · Playfair 700</span><h2>Selected Work</h2></div>
+    <div class="type-row"><span class="g-mono">H3 · Gentium, spaced</span><h3>Artist Statement</h3></div>
+    <div class="type-row"><span class="g-mono">Body · Gentium 17/30</span><p>I recently graduated from Dartmouth College with a B.A. in Religion and Studio Art. I care deeply about pluralism, thoughtful communication, and connecting across difference. <em>Italic for titles of works.</em></p></div>
+  </section>
+
+  <!-- Hero -->
+  <section class="g-block">
+    <p class="g-label">Hero photograph</p>
+    <div class="hero"><div class="ph dark"></div></div>
+    <p class="g-note">Full width of the page. 2:1 on desktop, 4:3 on phones.</p>
+  </section>
+
+  <!-- Band -->
+  <section class="g-block">
+    <p class="g-label">Text band</p>
+    <div class="band">
+      <h3>Artist Statement</h3>
+      <p>At college, I started drawing. Charcoal moves on the page at the speed of my brain. Pretty quickly, the charcoal became an extension of my arm. There’s a physicality to my process. I work with my whole body.</p>
+      <p>Now, when I see beauty, I squint. Observing the world and creating art are one and the same, and I am so grateful.</p>
+    </div>
+  </section>
+
+  <!-- Split -->
+  <section class="g-block">
+    <p class="g-label">Photo beside text</p>
+    <div class="split">
+      <div class="ph"></div>
+      <div>
+        <h2>About Me</h2>
+        <p>I recently graduated from Dartmouth College with a B.A. in Religion and Studio Art. I’ve worked on diplomacy and policy research at the U.S. Department of State, engaged in peacemaking and coalition building at The Telos Group, and met with policy-makers and experts through Dartmouth’s War &amp; Peace Fellows program.</p>
+        <div class="g-row" style="margin-top: 32px;">
+          <a class="btn" href="#">Read the thesis</a>
+          <a class="text-link" href="#">Download CV</a>
+        </div>
+      </div>
+    </div>
+    <p class="g-note">Stacks on phones: photo first, then text.</p>
+  </section>
+
+  <!-- Buttons -->
+  <section class="g-block">
+    <p class="g-label">Buttons &amp; links</p>
+    <div class="g-row">
+      <a class="btn" href="#">View the work</a>
+      <a class="text-link" href="#">Read more</a>
+    </div>
+    <p class="g-note">One outlined button per section at most. Hover fills it black.</p>
+  </section>
+
+  <!-- Tiles -->
+  <section class="g-block">
+    <p class="g-label">Image tiles</p>
+    <div class="tiles">
+      <a class="tile" href="#"><div class="ph"></div><span class="tile-title">Ceramics</span></a>
+      <a class="tile" href="#"><div class="ph dark"></div><span class="tile-title">Printmaking</span></a>
+      <a class="tile" href="#"><div class="ph"></div><span class="tile-title">Painting</span></a>
+      <a class="tile" href="#"><div class="ph dark"></div><span class="tile-title">Sculpture</span></a>
+      <a class="tile" href="#"><div class="ph"></div><span class="tile-title">Drawing</span></a>
+      <a class="tile" href="#"><div class="ph dark"></div><span class="tile-title">Photography</span></a>
+    </div>
+    <p class="g-note">3 across on desktop, 2 on tablets, 1 on phones.</p>
+  </section>
+
+</main>
+
+<!-- ============ Footer (copy this into every page) ============ -->
+<footer class="site-footer">
+  <p class="footer-links"><a href="https://www.linkedin.com/in/tea-wallmark">LinkedIn</a><span aria-hidden="true">·</span><a href="mailto:teawallmark@gmail.com">teawallmark@gmail.com</a></p>
+  <p>© 2026 Tea Wallmark</p>
+</footer>
+
+<script src="js/nav.js"></script>
+</body>
+</html>

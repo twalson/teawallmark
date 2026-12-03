@@ -18,7 +18,7 @@ Personal website of Tea Wallmark. Plain HTML and CSS with a little JavaScript, a
 
 ## Common edits
 
-**Swap a photo.** Upload a new file with the same name into the same folder; it replaces the old one. Export photos at about 2000px on the long side, JPG at ~80% quality, so pages stay fast on phones.
+**Swap a photo.** Upload a new file with the same name into the same folder; it replaces the old one. Browsers may keep showing the old photo for up to 10 minutes; to make the change show immediately, add `?v=2` (then `?v=3`, …) to that photo's two links in the page, e.g. `images/ceramics/01.jpg?v=2`. Export photos at about 2000px on the long side, JPG at ~80% quality, so pages stay fast on phones.
 
 **Edit text.** Open the page's `.html` file, find the sentence, change it. Text sits between tags like `<p>…</p>`; leave the tags alone.
 

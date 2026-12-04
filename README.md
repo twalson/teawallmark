@@ -8,6 +8,7 @@ Personal website of Tea Wallmark. Plain HTML and CSS with a little JavaScript, a
 |---|---|
 | Home (About Me) | `index.html` |
 | Art | `artist-statement.html`, `ceramics.html`, `printmaking.html`, `painting.html`, `sculpture.html`, `drawing.html`, `photography.html` |
+| Sculpture project pages | `convexity-and-concavity.html`, `line-plane-and-mass.html`, `synergy-box.html`, `3-point-structure.html` |
 | Academics | `college-coursework.html`, `honors-and-awards.html`, `senior-honors-thesis.html` |
 | Colors, fonts, layout for every page | `css/style.css` |
 | Menu button and dropdowns | `js/nav.js` |
@@ -20,7 +21,7 @@ Personal website of Tea Wallmark. Plain HTML and CSS with a little JavaScript, a
 
 **Swap a photo.** Upload a new file with the same name into the same folder; it replaces the old one. Browsers may keep showing the old photo for up to 10 minutes; to make the change show immediately, add `?v=2` (then `?v=3`, …) to that photo's two links in the page, e.g. `images/ceramics/01.jpg?v=2`. Export photos at about 2000px on the long side, JPG at ~80% quality, so pages stay fast on phones.
 
-**Change colors, fonts or layout** in `css/style.css`. Browsers keep the old stylesheet for up to 10 minutes; to make the change show immediately, bump the number in `css/style.css?v=3` at the top of every `.html` file (to `?v=4`, …).
+**Change colors, fonts or layout** in `css/style.css`. Browsers keep the old stylesheet for up to 10 minutes; to make the change show immediately, bump the number in `css/style.css?v=4` at the top of every `.html` file (to `?v=5`, …).
 
 **Edit text.** Open the page's `.html` file, find the sentence, change it. Text sits between tags like `<p>…</p>`; leave the tags alone.
 
@@ -30,8 +31,7 @@ Personal website of Tea Wallmark. Plain HTML and CSS with a little JavaScript, a
 **Add a photo to a gallery.** Copy one line like the one below, paste it next to the others, and change the file name in both places:
 `<a href="images/ceramics/06.jpg"><img src="images/ceramics/06.jpg" alt="" loading="lazy"></a>`
 
-**Give a Sculpture project more photos.** The card shows its first photo; extra photos go right after it inside the same `<figure>`, with `hidden` added, and open in the full-screen viewer after the cover, e.g.
-`<a href="images/sculpture/01-2.jpg" data-caption="Convexity &amp; Concavity" hidden><img src="images/sculpture/01-2.jpg" alt="…" loading="lazy"></a>`
+**Sculpture projects.** Each card on `sculpture.html` opens the project's own page: `convexity-and-concavity.html`, `line-plane-and-mass.html`, `synergy-box.html`, `3-point-structure.html`. Add photos to a project the same way as any gallery, on its page. The card shows the photo named in `sculpture.html`.
 
 **The menu and footer** are repeated at the top and bottom of every page. If you change them, change every `.html` file.
 

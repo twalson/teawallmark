@@ -41,7 +41,9 @@
 
   dlg.addEventListener("close", function () {
     document.documentElement.classList.remove("lb-open");
-    links[i].focus();
+    var n = i;
+    while (n > 0 && links[n].hidden) n--; // extra photos of a project are hidden; return to its cover
+    links[n].focus();
   });
   dlg.querySelector(".lb-close").addEventListener("click", function () { dlg.close(); });
   dlg.querySelector(".lb-prev").addEventListener("click", function () { show(i - 1); });

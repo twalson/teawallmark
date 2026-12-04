@@ -570,3 +570,8 @@ h3.entry-title {
   .gallery.strip img { height: 240px; }
 }
 
+/* ---------- 10. Text with a photo strip under it (Ceramics) ---------- */
+.passage { margin-top: clamp(56px, 8vw, 104px); }
+.passage:first-of-type { margin-top: 0; }
+.passage .strip-section { margin-top: clamp(28px, 4vw, 48px); }
+main > .passage:last-child { margin-bottom: var(--section); }
